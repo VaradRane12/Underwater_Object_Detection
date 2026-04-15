@@ -1,0 +1,980 @@
+{
+  "generated_at_utc": "2026-04-09T05:52:43.594604+00:00",
+  "source_csv": "/Users/varad/Documents/Programming /DEEP_FINAL/final_results - final_results.csv",
+  "total_experiments": 14,
+  "experiments": [
+    {
+      "exp_id": "EXP_01_yolov8",
+      "result_folder": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_raw",
+      "model": "yolov8n",
+      "preprocessing": "None",
+      "csv_training_settings": "dataset_base=/kaggle/input/datasets/arshiajoshi24/underwater-small-objects/merged_dataset; yaml_path=/kaggle/working/data.yaml; model=yolov8n.pt; epochs=100; imgsz=640; batch=16; name=yolov8_underwater; project=/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_raw; device=0; patience=20; save=True; plots=True",
+      "notebook_path": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_raw/yolov8-raw.ipynb",
+      "notebook_extracted": {
+        "parser_default_arguments": [],
+        "train_calls": [
+          {
+            "caller": "model_v8",
+            "raw": "model_v8.train(\n    data=YAML_PATH,\n    epochs=100,\n    imgsz=640,\n    batch=16,\n    name=\"yolov8_underwater\",\n    project=\"/kaggle/working/yolov8_results\",\n    device=0,\n    patience=20,\n    save=True,\n    plots=True,\n)",
+            "kwargs": {
+              "data": "YAML_PATH",
+              "epochs": "100",
+              "imgsz": "640",
+              "batch": "16",
+              "name": "\"yolov8_underwater\"",
+              "project": "\"/kaggle/working/yolov8_results\"",
+              "device": "0",
+              "patience": "20",
+              "save": "True",
+              "plots": "True"
+            }
+          }
+        ],
+        "yolov5_cli_train_commands": [],
+        "best_cfg_blocks": [],
+        "engine_trainer_lines": []
+      }
+    },
+    {
+      "exp_id": "EXP_02_yolov8_clahe_base",
+      "result_folder": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_clahe",
+      "model": "yolov8s",
+      "preprocessing": "CLAHE",
+      "csv_training_settings": "dataset_root=/kaggle/input/datasets/creatorvr/enchanced-underwater/enhanced_dataset; yaml_path=/kaggle/working/data_enhanced.yaml; model=yolov8s.pt; epochs=50; imgsz=640; batch=16; name=yolov8_clahe; project=/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_clahe; device=DEVICE; patience=15; save=True; plots=True",
+      "notebook_path": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_clahe/2,9,10-yolov5and-8.ipynb",
+      "notebook_extracted": {
+        "parser_default_arguments": [],
+        "train_calls": [
+          {
+            "caller": "model_v8_clahe",
+            "raw": "model_v8_clahe.train(\n    data     = YAML_ENHANCED,\n    epochs   = 50,\n    imgsz    = 640,\n    batch    = 16,\n    name     = 'yolov8_clahe',\n    project  = f'{WORK_DIR}/results',\n    device   = DEVICE,\n    patience = 15,\n    save     = True,\n    plots    = True,\n)",
+            "kwargs": {
+              "data": "YAML_ENHANCED",
+              "epochs": "50",
+              "imgsz": "640",
+              "batch": "16",
+              "name": "'yolov8_clahe'",
+              "project": "f'{WORK_DIR}/results'",
+              "device": "DEVICE",
+              "patience": "15",
+              "save": "True",
+              "plots": "True"
+            }
+          }
+        ],
+        "yolov5_cli_train_commands": [
+          "!python yolov5/train.py \\\n    --data {YAML_RAW} \\\n    --weights yolov5s.pt \\\n    --epochs 50 \\\n    --batch-size 16 \\\n    --imgsz 640 \\\n    --project {WORK_DIR}/results \\\n    --name yolov5_raw \\\n    --device {DEVICE} \\\n    --patience 15",
+          "!python yolov5/train.py \\\n    --data {YAML_ENHANCED} \\\n    --weights yolov5s.pt \\\n    --epochs 50 \\\n    --batch-size 16 \\\n    --imgsz 640 \\\n    --project {WORK_DIR}/results \\\n    --name yolov5_clahe \\\n    --device {DEVICE} \\\n    --patience 15"
+        ],
+        "best_cfg_blocks": [],
+        "engine_trainer_lines": []
+      }
+    },
+    {
+      "exp_id": "EXP_02A_yolov8_clahe_s1_01",
+      "result_folder": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/yolo_v8_clahe_s1_01",
+      "model": "yolov8n",
+      "preprocessing": "CLAHE",
+      "csv_training_settings": "stage1 search; dataset_root=/kaggle/input/datasets/creatorvr/enchanced-underwater/enhanced_dataset; yaml_path=/kaggle/working/data_enhanced.yaml; start_weights=yolov8n.pt; epochs=20; imgsz=512; batch=16; device=0; seed=42; deterministic=True; project=/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/yolo_v8_clahe_s1_01; fraction=0.6; patience=6; workers=2; amp=True; optimizer=auto; cos_lr=False; close_mosaic=10; mosaic=1.0; mixup=0.0; hsv_s=0.7; hsv_v=0.4; lr0/lrf/weight_decay/warmup_epochs=sampled",
+      "notebook_path": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/3-multi-stage-hypertuning.ipynb",
+      "notebook_extracted": {
+        "parser_default_arguments": [],
+        "train_calls": [
+          {
+            "caller": "model",
+            "raw": "model.train(\n        data=TUNE_DATA_YAML,\n        epochs=TUNE_EPOCHS,\n        imgsz=TUNE_IMGSZ,\n        batch=TUNE_BATCH,\n        device=DEVICE,\n        seed=SEED,\n        deterministic=True,\n        project=str(TUNE_PROJECT),\n        name=run_name,\n        exist_ok=False,\n        fraction=TRAIN_FRACTION,\n        patience=PATIENCE,\n        workers=2,\n        **params,\n    )",
+            "kwargs": {
+              "data": "TUNE_DATA_YAML",
+              "epochs": "TUNE_EPOCHS",
+              "imgsz": "TUNE_IMGSZ",
+              "batch": "TUNE_BATCH",
+              "device": "DEVICE",
+              "seed": "SEED",
+              "deterministic": "True",
+              "project": "str(TUNE_PROJECT)",
+              "name": "run_name",
+              "exist_ok": "False",
+              "fraction": "TRAIN_FRACTION",
+              "patience": "PATIENCE",
+              "workers": "2"
+            }
+          },
+          {
+            "caller": "final_model",
+            "raw": "final_model.train(\n        data=TUNE_DATA_YAML,\n        epochs=final_epochs,\n        imgsz=FULL_IMGSZ,\n        batch=FULL_BATCH,\n        device=DEVICE,\n        seed=SEED,\n        deterministic=True,\n        project=str(TUNE_PROJECT),\n        name=final_run_name,\n        exist_ok=True,\n        fraction=1.0,\n        patience=12,\n        workers=2,\n        **best_cfg,\n    )",
+            "kwargs": {
+              "data": "TUNE_DATA_YAML",
+              "epochs": "final_epochs",
+              "imgsz": "FULL_IMGSZ",
+              "batch": "FULL_BATCH",
+              "device": "DEVICE",
+              "seed": "SEED",
+              "deterministic": "True",
+              "project": "str(TUNE_PROJECT)",
+              "name": "final_run_name",
+              "exist_ok": "True",
+              "fraction": "1.0",
+              "patience": "12",
+              "workers": "2"
+            }
+          },
+          {
+            "caller": "model",
+            "raw": "model.train(\n    data=cfg[\"train_base\"][\"data\"],\n    epochs=cfg[\"best_final\"][\"epochs\"],\n    imgsz=cfg[\"train_base\"][\"imgsz\"],\n    batch=cfg[\"train_base\"][\"batch\"],\n    device=cfg[\"train_base\"][\"device\"],\n    seed=cfg[\"train_base\"][\"seed\"],\n    deterministic=cfg[\"train_base\"][\"deterministic\"],\n    project=cfg[\"train_base\"][\"project\"],\n    name=final_run_name,\n    exist_ok=True,\n    fraction=cfg[\"train_base\"][\"fraction\"],\n    patience=cfg[\"train_base\"][\"patience\"],\n    workers=cfg[\"train_base\"][\"workers\"],\n    **cfg[\"best_cfg\"],\n)",
+            "kwargs": {
+              "data": "cfg[\"train_base\"][\"data\"]",
+              "epochs": "cfg[\"best_final\"][\"epochs\"]",
+              "imgsz": "cfg[\"train_base\"][\"imgsz\"]",
+              "batch": "cfg[\"train_base\"][\"batch\"]",
+              "device": "cfg[\"train_base\"][\"device\"]",
+              "seed": "cfg[\"train_base\"][\"seed\"]",
+              "deterministic": "cfg[\"train_base\"][\"deterministic\"]",
+              "project": "cfg[\"train_base\"][\"project\"]",
+              "name": "final_run_name",
+              "exist_ok": "True",
+              "fraction": "cfg[\"train_base\"][\"fraction\"]",
+              "patience": "cfg[\"train_base\"][\"patience\"]",
+              "workers": "cfg[\"train_base\"][\"workers\"]"
+            }
+          }
+        ],
+        "yolov5_cli_train_commands": [],
+        "best_cfg_blocks": [
+          "best_cfg = {\n    'lr0': float(best['lr0']),\n    'lrf': float(best['lrf']),\n    'weight_decay': float(best['weight_decay']),\n    'warmup_epochs': float(best['warmup_epochs']),\n}"
+        ],
+        "engine_trainer_lines": [
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.013025380181430114, lrf=0.02523943296493374, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_018, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_018, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.7894721162374556, warmup_momentum=0.8, weight_decay=0.0007221009559127139, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.003586863047077599, lrf=0.18279972604537698, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_022, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_022, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=4.144257221107815, warmup_momentum=0.8, weight_decay=0.0005769520250036255, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.003825385404516042, lrf=0.026333906915392852, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_03, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_03, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=4.707059955394407, warmup_momentum=0.8, weight_decay=0.0002348540339649496, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.010176708975894264, lrf=0.10401200480140586, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_04, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_04, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=1.9089548871391075, warmup_momentum=0.8, weight_decay=0.00027759663595175297, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6040059173748433, hsv_v=0.467842516502206, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.008755064727799322, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.8261496313504553, multi_scale=0.0, name=yolo_v8_clahe_s2_01, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s2_01, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=11, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6527384394956749, hsv_v=0.3839955819432536, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.1503584543637231, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.6123526151018122, multi_scale=0.0, name=yolo_v8_clahe_s2_02, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s2_02, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=11, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=50, erasing=0.4, exist_ok=True, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6527384394956749, hsv_v=0.3839955819432536, imgsz=640, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.1503584543637231, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.6123526151018122, multi_scale=0.0, name=yolo_v8_clahe_final_50ep, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=12, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_final_50ep, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None"
+        ]
+      }
+    },
+    {
+      "exp_id": "EXP_02B_yolov8_clahe_s1_02",
+      "result_folder": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/yolo_v8_clahe_s1_02",
+      "model": "yolov8n",
+      "preprocessing": "CLAHE",
+      "csv_training_settings": "stage1 search; dataset_root=/kaggle/input/datasets/creatorvr/enchanced-underwater/enhanced_dataset; yaml_path=/kaggle/working/data_enhanced.yaml; start_weights=yolov8n.pt; epochs=20; imgsz=512; batch=16; device=0; seed=42; deterministic=True; project=/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/yolo_v8_clahe_s1_02; fraction=0.6; patience=6; workers=2; amp=True; optimizer=auto; cos_lr=False; close_mosaic=10; mosaic=1.0; mixup=0.0; hsv_s=0.7; hsv_v=0.4; lr0/lrf/weight_decay/warmup_epochs=sampled",
+      "notebook_path": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/3-multi-stage-hypertuning.ipynb",
+      "notebook_extracted": {
+        "parser_default_arguments": [],
+        "train_calls": [
+          {
+            "caller": "model",
+            "raw": "model.train(\n        data=TUNE_DATA_YAML,\n        epochs=TUNE_EPOCHS,\n        imgsz=TUNE_IMGSZ,\n        batch=TUNE_BATCH,\n        device=DEVICE,\n        seed=SEED,\n        deterministic=True,\n        project=str(TUNE_PROJECT),\n        name=run_name,\n        exist_ok=False,\n        fraction=TRAIN_FRACTION,\n        patience=PATIENCE,\n        workers=2,\n        **params,\n    )",
+            "kwargs": {
+              "data": "TUNE_DATA_YAML",
+              "epochs": "TUNE_EPOCHS",
+              "imgsz": "TUNE_IMGSZ",
+              "batch": "TUNE_BATCH",
+              "device": "DEVICE",
+              "seed": "SEED",
+              "deterministic": "True",
+              "project": "str(TUNE_PROJECT)",
+              "name": "run_name",
+              "exist_ok": "False",
+              "fraction": "TRAIN_FRACTION",
+              "patience": "PATIENCE",
+              "workers": "2"
+            }
+          },
+          {
+            "caller": "final_model",
+            "raw": "final_model.train(\n        data=TUNE_DATA_YAML,\n        epochs=final_epochs,\n        imgsz=FULL_IMGSZ,\n        batch=FULL_BATCH,\n        device=DEVICE,\n        seed=SEED,\n        deterministic=True,\n        project=str(TUNE_PROJECT),\n        name=final_run_name,\n        exist_ok=True,\n        fraction=1.0,\n        patience=12,\n        workers=2,\n        **best_cfg,\n    )",
+            "kwargs": {
+              "data": "TUNE_DATA_YAML",
+              "epochs": "final_epochs",
+              "imgsz": "FULL_IMGSZ",
+              "batch": "FULL_BATCH",
+              "device": "DEVICE",
+              "seed": "SEED",
+              "deterministic": "True",
+              "project": "str(TUNE_PROJECT)",
+              "name": "final_run_name",
+              "exist_ok": "True",
+              "fraction": "1.0",
+              "patience": "12",
+              "workers": "2"
+            }
+          },
+          {
+            "caller": "model",
+            "raw": "model.train(\n    data=cfg[\"train_base\"][\"data\"],\n    epochs=cfg[\"best_final\"][\"epochs\"],\n    imgsz=cfg[\"train_base\"][\"imgsz\"],\n    batch=cfg[\"train_base\"][\"batch\"],\n    device=cfg[\"train_base\"][\"device\"],\n    seed=cfg[\"train_base\"][\"seed\"],\n    deterministic=cfg[\"train_base\"][\"deterministic\"],\n    project=cfg[\"train_base\"][\"project\"],\n    name=final_run_name,\n    exist_ok=True,\n    fraction=cfg[\"train_base\"][\"fraction\"],\n    patience=cfg[\"train_base\"][\"patience\"],\n    workers=cfg[\"train_base\"][\"workers\"],\n    **cfg[\"best_cfg\"],\n)",
+            "kwargs": {
+              "data": "cfg[\"train_base\"][\"data\"]",
+              "epochs": "cfg[\"best_final\"][\"epochs\"]",
+              "imgsz": "cfg[\"train_base\"][\"imgsz\"]",
+              "batch": "cfg[\"train_base\"][\"batch\"]",
+              "device": "cfg[\"train_base\"][\"device\"]",
+              "seed": "cfg[\"train_base\"][\"seed\"]",
+              "deterministic": "cfg[\"train_base\"][\"deterministic\"]",
+              "project": "cfg[\"train_base\"][\"project\"]",
+              "name": "final_run_name",
+              "exist_ok": "True",
+              "fraction": "cfg[\"train_base\"][\"fraction\"]",
+              "patience": "cfg[\"train_base\"][\"patience\"]",
+              "workers": "cfg[\"train_base\"][\"workers\"]"
+            }
+          }
+        ],
+        "yolov5_cli_train_commands": [],
+        "best_cfg_blocks": [
+          "best_cfg = {\n    'lr0': float(best['lr0']),\n    'lrf': float(best['lrf']),\n    'weight_decay': float(best['weight_decay']),\n    'warmup_epochs': float(best['warmup_epochs']),\n}"
+        ],
+        "engine_trainer_lines": [
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.013025380181430114, lrf=0.02523943296493374, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_018, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_018, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.7894721162374556, warmup_momentum=0.8, weight_decay=0.0007221009559127139, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.003586863047077599, lrf=0.18279972604537698, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_022, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_022, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=4.144257221107815, warmup_momentum=0.8, weight_decay=0.0005769520250036255, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.003825385404516042, lrf=0.026333906915392852, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_03, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_03, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=4.707059955394407, warmup_momentum=0.8, weight_decay=0.0002348540339649496, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.010176708975894264, lrf=0.10401200480140586, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_04, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_04, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=1.9089548871391075, warmup_momentum=0.8, weight_decay=0.00027759663595175297, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6040059173748433, hsv_v=0.467842516502206, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.008755064727799322, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.8261496313504553, multi_scale=0.0, name=yolo_v8_clahe_s2_01, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s2_01, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=11, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6527384394956749, hsv_v=0.3839955819432536, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.1503584543637231, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.6123526151018122, multi_scale=0.0, name=yolo_v8_clahe_s2_02, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s2_02, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=11, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=50, erasing=0.4, exist_ok=True, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6527384394956749, hsv_v=0.3839955819432536, imgsz=640, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.1503584543637231, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.6123526151018122, multi_scale=0.0, name=yolo_v8_clahe_final_50ep, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=12, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_final_50ep, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None"
+        ]
+      }
+    },
+    {
+      "exp_id": "EXP_02C_yolov8_clahe_s1_03",
+      "result_folder": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/yolo_v8_clahe_s1_03",
+      "model": "yolov8n",
+      "preprocessing": "CLAHE",
+      "csv_training_settings": "stage1 search; dataset_root=/kaggle/input/datasets/creatorvr/enchanced-underwater/enhanced_dataset; yaml_path=/kaggle/working/data_enhanced.yaml; start_weights=yolov8n.pt; epochs=20; imgsz=512; batch=16; device=0; seed=42; deterministic=True; project=/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/yolo_v8_clahe_s1_03; fraction=0.6; patience=6; workers=2; amp=True; optimizer=auto; cos_lr=False; close_mosaic=10; mosaic=1.0; mixup=0.0; hsv_s=0.7; hsv_v=0.4; lr0/lrf/weight_decay/warmup_epochs=sampled",
+      "notebook_path": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/3-multi-stage-hypertuning.ipynb",
+      "notebook_extracted": {
+        "parser_default_arguments": [],
+        "train_calls": [
+          {
+            "caller": "model",
+            "raw": "model.train(\n        data=TUNE_DATA_YAML,\n        epochs=TUNE_EPOCHS,\n        imgsz=TUNE_IMGSZ,\n        batch=TUNE_BATCH,\n        device=DEVICE,\n        seed=SEED,\n        deterministic=True,\n        project=str(TUNE_PROJECT),\n        name=run_name,\n        exist_ok=False,\n        fraction=TRAIN_FRACTION,\n        patience=PATIENCE,\n        workers=2,\n        **params,\n    )",
+            "kwargs": {
+              "data": "TUNE_DATA_YAML",
+              "epochs": "TUNE_EPOCHS",
+              "imgsz": "TUNE_IMGSZ",
+              "batch": "TUNE_BATCH",
+              "device": "DEVICE",
+              "seed": "SEED",
+              "deterministic": "True",
+              "project": "str(TUNE_PROJECT)",
+              "name": "run_name",
+              "exist_ok": "False",
+              "fraction": "TRAIN_FRACTION",
+              "patience": "PATIENCE",
+              "workers": "2"
+            }
+          },
+          {
+            "caller": "final_model",
+            "raw": "final_model.train(\n        data=TUNE_DATA_YAML,\n        epochs=final_epochs,\n        imgsz=FULL_IMGSZ,\n        batch=FULL_BATCH,\n        device=DEVICE,\n        seed=SEED,\n        deterministic=True,\n        project=str(TUNE_PROJECT),\n        name=final_run_name,\n        exist_ok=True,\n        fraction=1.0,\n        patience=12,\n        workers=2,\n        **best_cfg,\n    )",
+            "kwargs": {
+              "data": "TUNE_DATA_YAML",
+              "epochs": "final_epochs",
+              "imgsz": "FULL_IMGSZ",
+              "batch": "FULL_BATCH",
+              "device": "DEVICE",
+              "seed": "SEED",
+              "deterministic": "True",
+              "project": "str(TUNE_PROJECT)",
+              "name": "final_run_name",
+              "exist_ok": "True",
+              "fraction": "1.0",
+              "patience": "12",
+              "workers": "2"
+            }
+          },
+          {
+            "caller": "model",
+            "raw": "model.train(\n    data=cfg[\"train_base\"][\"data\"],\n    epochs=cfg[\"best_final\"][\"epochs\"],\n    imgsz=cfg[\"train_base\"][\"imgsz\"],\n    batch=cfg[\"train_base\"][\"batch\"],\n    device=cfg[\"train_base\"][\"device\"],\n    seed=cfg[\"train_base\"][\"seed\"],\n    deterministic=cfg[\"train_base\"][\"deterministic\"],\n    project=cfg[\"train_base\"][\"project\"],\n    name=final_run_name,\n    exist_ok=True,\n    fraction=cfg[\"train_base\"][\"fraction\"],\n    patience=cfg[\"train_base\"][\"patience\"],\n    workers=cfg[\"train_base\"][\"workers\"],\n    **cfg[\"best_cfg\"],\n)",
+            "kwargs": {
+              "data": "cfg[\"train_base\"][\"data\"]",
+              "epochs": "cfg[\"best_final\"][\"epochs\"]",
+              "imgsz": "cfg[\"train_base\"][\"imgsz\"]",
+              "batch": "cfg[\"train_base\"][\"batch\"]",
+              "device": "cfg[\"train_base\"][\"device\"]",
+              "seed": "cfg[\"train_base\"][\"seed\"]",
+              "deterministic": "cfg[\"train_base\"][\"deterministic\"]",
+              "project": "cfg[\"train_base\"][\"project\"]",
+              "name": "final_run_name",
+              "exist_ok": "True",
+              "fraction": "cfg[\"train_base\"][\"fraction\"]",
+              "patience": "cfg[\"train_base\"][\"patience\"]",
+              "workers": "cfg[\"train_base\"][\"workers\"]"
+            }
+          }
+        ],
+        "yolov5_cli_train_commands": [],
+        "best_cfg_blocks": [
+          "best_cfg = {\n    'lr0': float(best['lr0']),\n    'lrf': float(best['lrf']),\n    'weight_decay': float(best['weight_decay']),\n    'warmup_epochs': float(best['warmup_epochs']),\n}"
+        ],
+        "engine_trainer_lines": [
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.013025380181430114, lrf=0.02523943296493374, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_018, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_018, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.7894721162374556, warmup_momentum=0.8, weight_decay=0.0007221009559127139, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.003586863047077599, lrf=0.18279972604537698, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_022, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_022, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=4.144257221107815, warmup_momentum=0.8, weight_decay=0.0005769520250036255, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.003825385404516042, lrf=0.026333906915392852, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_03, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_03, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=4.707059955394407, warmup_momentum=0.8, weight_decay=0.0002348540339649496, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.010176708975894264, lrf=0.10401200480140586, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_04, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_04, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=1.9089548871391075, warmup_momentum=0.8, weight_decay=0.00027759663595175297, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6040059173748433, hsv_v=0.467842516502206, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.008755064727799322, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.8261496313504553, multi_scale=0.0, name=yolo_v8_clahe_s2_01, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s2_01, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=11, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6527384394956749, hsv_v=0.3839955819432536, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.1503584543637231, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.6123526151018122, multi_scale=0.0, name=yolo_v8_clahe_s2_02, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s2_02, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=11, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=50, erasing=0.4, exist_ok=True, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6527384394956749, hsv_v=0.3839955819432536, imgsz=640, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.1503584543637231, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.6123526151018122, multi_scale=0.0, name=yolo_v8_clahe_final_50ep, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=12, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_final_50ep, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None"
+        ]
+      }
+    },
+    {
+      "exp_id": "EXP_02D_yolov8_clahe_s1_04",
+      "result_folder": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/yolo_v8_clahe_s1_04",
+      "model": "yolov8n",
+      "preprocessing": "CLAHE",
+      "csv_training_settings": "stage1 search; dataset_root=/kaggle/input/datasets/creatorvr/enchanced-underwater/enhanced_dataset; yaml_path=/kaggle/working/data_enhanced.yaml; start_weights=yolov8n.pt; epochs=20; imgsz=512; batch=16; device=0; seed=42; deterministic=True; project=/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/yolo_v8_clahe_s1_04; fraction=0.6; patience=6; workers=2; amp=True; optimizer=auto; cos_lr=False; close_mosaic=10; mosaic=1.0; mixup=0.0; hsv_s=0.7; hsv_v=0.4; lr0/lrf/weight_decay/warmup_epochs=sampled",
+      "notebook_path": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/3-multi-stage-hypertuning.ipynb",
+      "notebook_extracted": {
+        "parser_default_arguments": [],
+        "train_calls": [
+          {
+            "caller": "model",
+            "raw": "model.train(\n        data=TUNE_DATA_YAML,\n        epochs=TUNE_EPOCHS,\n        imgsz=TUNE_IMGSZ,\n        batch=TUNE_BATCH,\n        device=DEVICE,\n        seed=SEED,\n        deterministic=True,\n        project=str(TUNE_PROJECT),\n        name=run_name,\n        exist_ok=False,\n        fraction=TRAIN_FRACTION,\n        patience=PATIENCE,\n        workers=2,\n        **params,\n    )",
+            "kwargs": {
+              "data": "TUNE_DATA_YAML",
+              "epochs": "TUNE_EPOCHS",
+              "imgsz": "TUNE_IMGSZ",
+              "batch": "TUNE_BATCH",
+              "device": "DEVICE",
+              "seed": "SEED",
+              "deterministic": "True",
+              "project": "str(TUNE_PROJECT)",
+              "name": "run_name",
+              "exist_ok": "False",
+              "fraction": "TRAIN_FRACTION",
+              "patience": "PATIENCE",
+              "workers": "2"
+            }
+          },
+          {
+            "caller": "final_model",
+            "raw": "final_model.train(\n        data=TUNE_DATA_YAML,\n        epochs=final_epochs,\n        imgsz=FULL_IMGSZ,\n        batch=FULL_BATCH,\n        device=DEVICE,\n        seed=SEED,\n        deterministic=True,\n        project=str(TUNE_PROJECT),\n        name=final_run_name,\n        exist_ok=True,\n        fraction=1.0,\n        patience=12,\n        workers=2,\n        **best_cfg,\n    )",
+            "kwargs": {
+              "data": "TUNE_DATA_YAML",
+              "epochs": "final_epochs",
+              "imgsz": "FULL_IMGSZ",
+              "batch": "FULL_BATCH",
+              "device": "DEVICE",
+              "seed": "SEED",
+              "deterministic": "True",
+              "project": "str(TUNE_PROJECT)",
+              "name": "final_run_name",
+              "exist_ok": "True",
+              "fraction": "1.0",
+              "patience": "12",
+              "workers": "2"
+            }
+          },
+          {
+            "caller": "model",
+            "raw": "model.train(\n    data=cfg[\"train_base\"][\"data\"],\n    epochs=cfg[\"best_final\"][\"epochs\"],\n    imgsz=cfg[\"train_base\"][\"imgsz\"],\n    batch=cfg[\"train_base\"][\"batch\"],\n    device=cfg[\"train_base\"][\"device\"],\n    seed=cfg[\"train_base\"][\"seed\"],\n    deterministic=cfg[\"train_base\"][\"deterministic\"],\n    project=cfg[\"train_base\"][\"project\"],\n    name=final_run_name,\n    exist_ok=True,\n    fraction=cfg[\"train_base\"][\"fraction\"],\n    patience=cfg[\"train_base\"][\"patience\"],\n    workers=cfg[\"train_base\"][\"workers\"],\n    **cfg[\"best_cfg\"],\n)",
+            "kwargs": {
+              "data": "cfg[\"train_base\"][\"data\"]",
+              "epochs": "cfg[\"best_final\"][\"epochs\"]",
+              "imgsz": "cfg[\"train_base\"][\"imgsz\"]",
+              "batch": "cfg[\"train_base\"][\"batch\"]",
+              "device": "cfg[\"train_base\"][\"device\"]",
+              "seed": "cfg[\"train_base\"][\"seed\"]",
+              "deterministic": "cfg[\"train_base\"][\"deterministic\"]",
+              "project": "cfg[\"train_base\"][\"project\"]",
+              "name": "final_run_name",
+              "exist_ok": "True",
+              "fraction": "cfg[\"train_base\"][\"fraction\"]",
+              "patience": "cfg[\"train_base\"][\"patience\"]",
+              "workers": "cfg[\"train_base\"][\"workers\"]"
+            }
+          }
+        ],
+        "yolov5_cli_train_commands": [],
+        "best_cfg_blocks": [
+          "best_cfg = {\n    'lr0': float(best['lr0']),\n    'lrf': float(best['lrf']),\n    'weight_decay': float(best['weight_decay']),\n    'warmup_epochs': float(best['warmup_epochs']),\n}"
+        ],
+        "engine_trainer_lines": [
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.013025380181430114, lrf=0.02523943296493374, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_018, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_018, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.7894721162374556, warmup_momentum=0.8, weight_decay=0.0007221009559127139, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.003586863047077599, lrf=0.18279972604537698, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_022, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_022, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=4.144257221107815, warmup_momentum=0.8, weight_decay=0.0005769520250036255, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.003825385404516042, lrf=0.026333906915392852, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_03, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_03, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=4.707059955394407, warmup_momentum=0.8, weight_decay=0.0002348540339649496, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.010176708975894264, lrf=0.10401200480140586, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_04, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_04, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=1.9089548871391075, warmup_momentum=0.8, weight_decay=0.00027759663595175297, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6040059173748433, hsv_v=0.467842516502206, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.008755064727799322, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.8261496313504553, multi_scale=0.0, name=yolo_v8_clahe_s2_01, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s2_01, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=11, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6527384394956749, hsv_v=0.3839955819432536, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.1503584543637231, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.6123526151018122, multi_scale=0.0, name=yolo_v8_clahe_s2_02, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s2_02, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=11, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=50, erasing=0.4, exist_ok=True, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6527384394956749, hsv_v=0.3839955819432536, imgsz=640, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.1503584543637231, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.6123526151018122, multi_scale=0.0, name=yolo_v8_clahe_final_50ep, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=12, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_final_50ep, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None"
+        ]
+      }
+    },
+    {
+      "exp_id": "EXP_02E_yolov8_clahe_s1_017",
+      "result_folder": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/yolo_v8_clahe_s1_017",
+      "model": "yolov8n",
+      "preprocessing": "CLAHE",
+      "csv_training_settings": "stage1 search; dataset_root=/kaggle/input/datasets/creatorvr/enchanced-underwater/enhanced_dataset; yaml_path=/kaggle/working/data_enhanced.yaml; start_weights=yolov8n.pt; epochs=20; imgsz=512; batch=16; device=0; seed=42; deterministic=True; project=/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/yolo_v8_clahe_s1_017; fraction=0.6; patience=6; workers=2; amp=True; optimizer=auto; cos_lr=False; close_mosaic=10; mosaic=1.0; mixup=0.0; hsv_s=0.7; hsv_v=0.4; lr0/lrf/weight_decay/warmup_epochs=sampled",
+      "notebook_path": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/3-multi-stage-hypertuning.ipynb",
+      "notebook_extracted": {
+        "parser_default_arguments": [],
+        "train_calls": [
+          {
+            "caller": "model",
+            "raw": "model.train(\n        data=TUNE_DATA_YAML,\n        epochs=TUNE_EPOCHS,\n        imgsz=TUNE_IMGSZ,\n        batch=TUNE_BATCH,\n        device=DEVICE,\n        seed=SEED,\n        deterministic=True,\n        project=str(TUNE_PROJECT),\n        name=run_name,\n        exist_ok=False,\n        fraction=TRAIN_FRACTION,\n        patience=PATIENCE,\n        workers=2,\n        **params,\n    )",
+            "kwargs": {
+              "data": "TUNE_DATA_YAML",
+              "epochs": "TUNE_EPOCHS",
+              "imgsz": "TUNE_IMGSZ",
+              "batch": "TUNE_BATCH",
+              "device": "DEVICE",
+              "seed": "SEED",
+              "deterministic": "True",
+              "project": "str(TUNE_PROJECT)",
+              "name": "run_name",
+              "exist_ok": "False",
+              "fraction": "TRAIN_FRACTION",
+              "patience": "PATIENCE",
+              "workers": "2"
+            }
+          },
+          {
+            "caller": "final_model",
+            "raw": "final_model.train(\n        data=TUNE_DATA_YAML,\n        epochs=final_epochs,\n        imgsz=FULL_IMGSZ,\n        batch=FULL_BATCH,\n        device=DEVICE,\n        seed=SEED,\n        deterministic=True,\n        project=str(TUNE_PROJECT),\n        name=final_run_name,\n        exist_ok=True,\n        fraction=1.0,\n        patience=12,\n        workers=2,\n        **best_cfg,\n    )",
+            "kwargs": {
+              "data": "TUNE_DATA_YAML",
+              "epochs": "final_epochs",
+              "imgsz": "FULL_IMGSZ",
+              "batch": "FULL_BATCH",
+              "device": "DEVICE",
+              "seed": "SEED",
+              "deterministic": "True",
+              "project": "str(TUNE_PROJECT)",
+              "name": "final_run_name",
+              "exist_ok": "True",
+              "fraction": "1.0",
+              "patience": "12",
+              "workers": "2"
+            }
+          },
+          {
+            "caller": "model",
+            "raw": "model.train(\n    data=cfg[\"train_base\"][\"data\"],\n    epochs=cfg[\"best_final\"][\"epochs\"],\n    imgsz=cfg[\"train_base\"][\"imgsz\"],\n    batch=cfg[\"train_base\"][\"batch\"],\n    device=cfg[\"train_base\"][\"device\"],\n    seed=cfg[\"train_base\"][\"seed\"],\n    deterministic=cfg[\"train_base\"][\"deterministic\"],\n    project=cfg[\"train_base\"][\"project\"],\n    name=final_run_name,\n    exist_ok=True,\n    fraction=cfg[\"train_base\"][\"fraction\"],\n    patience=cfg[\"train_base\"][\"patience\"],\n    workers=cfg[\"train_base\"][\"workers\"],\n    **cfg[\"best_cfg\"],\n)",
+            "kwargs": {
+              "data": "cfg[\"train_base\"][\"data\"]",
+              "epochs": "cfg[\"best_final\"][\"epochs\"]",
+              "imgsz": "cfg[\"train_base\"][\"imgsz\"]",
+              "batch": "cfg[\"train_base\"][\"batch\"]",
+              "device": "cfg[\"train_base\"][\"device\"]",
+              "seed": "cfg[\"train_base\"][\"seed\"]",
+              "deterministic": "cfg[\"train_base\"][\"deterministic\"]",
+              "project": "cfg[\"train_base\"][\"project\"]",
+              "name": "final_run_name",
+              "exist_ok": "True",
+              "fraction": "cfg[\"train_base\"][\"fraction\"]",
+              "patience": "cfg[\"train_base\"][\"patience\"]",
+              "workers": "cfg[\"train_base\"][\"workers\"]"
+            }
+          }
+        ],
+        "yolov5_cli_train_commands": [],
+        "best_cfg_blocks": [
+          "best_cfg = {\n    'lr0': float(best['lr0']),\n    'lrf': float(best['lrf']),\n    'weight_decay': float(best['weight_decay']),\n    'warmup_epochs': float(best['warmup_epochs']),\n}"
+        ],
+        "engine_trainer_lines": [
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.013025380181430114, lrf=0.02523943296493374, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_018, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_018, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.7894721162374556, warmup_momentum=0.8, weight_decay=0.0007221009559127139, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.003586863047077599, lrf=0.18279972604537698, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_022, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_022, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=4.144257221107815, warmup_momentum=0.8, weight_decay=0.0005769520250036255, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.003825385404516042, lrf=0.026333906915392852, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_03, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_03, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=4.707059955394407, warmup_momentum=0.8, weight_decay=0.0002348540339649496, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.010176708975894264, lrf=0.10401200480140586, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo_v8_clahe_s1_04, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s1_04, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=1.9089548871391075, warmup_momentum=0.8, weight_decay=0.00027759663595175297, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6040059173748433, hsv_v=0.467842516502206, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.008755064727799322, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.8261496313504553, multi_scale=0.0, name=yolo_v8_clahe_s2_01, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s2_01, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=11, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=20, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=0.6, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6527384394956749, hsv_v=0.3839955819432536, imgsz=512, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.1503584543637231, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.6123526151018122, multi_scale=0.0, name=yolo_v8_clahe_s2_02, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=6, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_s2_02, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None",
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=11, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=50, erasing=0.4, exist_ok=True, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6527384394956749, hsv_v=0.3839955819432536, imgsz=640, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.1503584543637231, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.6123526151018122, multi_scale=0.0, name=yolo_v8_clahe_final_50ep, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=12, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_final_50ep, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None"
+        ]
+      }
+    },
+    {
+      "exp_id": "EXP_02F_yolov8_clahe_100ep",
+      "result_folder": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/yolo_v8_clahe_final_100ep",
+      "model": "yolov8n",
+      "preprocessing": "CLAHE",
+      "csv_training_settings": "train_base=data=/kaggle/working/data_enhanced.yaml; start_weights=yolov8n.pt; epochs=100; imgsz=640; batch=16; device=0; seed=42; deterministic=True; fraction=1.0; patience=12; workers=2; best_cfg=lr0=0.0130253801814301;lrf=0.0252394329649337;weight_decay=0.0007221009559127139;warmup_epochs=3.7894721162374556;mosaic=0.6123526151018122;mixup=0.1503584543637231;hsv_s=0.6527384394956749;hsv_v=0.3839955819432536;close_mosaic=11",
+      "notebook_path": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_CLAH/8-100epoch-run_Hypertuned.ipynb",
+      "notebook_extracted": {
+        "parser_default_arguments": [
+          "\"--dataset-root\",         type=str,         default=\"/kaggle/input/datasets/creatorvr/enchanced-underwater/enhanced_dataset\",         help=\"Dataset root containing train/val/test folders\",",
+          "\"--yaml-path\",         type=str,         default=\"/kaggle/working/data_enhanced.yaml\",         help=\"Where to write dataset yaml\",",
+          "\"--project\", type=str, default=\"/kaggle/working/results\", help=\"Output project directory\"",
+          "\"--model\", type=str, default=\"yolov8n.pt\", help=\"Start weights\"",
+          "\"--imgsz\", type=int, default=640",
+          "\"--batch\", type=int, default=16",
+          "\"--device\", type=str, default=\"0\"",
+          "\"--seed\", type=int, default=42",
+          "\"--patience\", type=int, default=12",
+          "\"--workers\", type=int, default=2",
+          "\"--epochs\", type=int, nargs=\"+\", default=[100], help=\"Final epoch options\"",
+          "\"--split\", type=str, default=\"test\", choices=[\"train\", \"val\", \"test\"]"
+        ],
+        "train_calls": [
+          {
+            "caller": "model",
+            "raw": "model.train(\n            data=str(yaml_path),\n            epochs=ep,\n            imgsz=args.imgsz,\n            batch=args.batch,\n            device=args.device,\n            seed=args.seed,\n            deterministic=True,\n            project=str(project_path),\n            name=run_name,\n            exist_ok=True,\n            fraction=1.0,\n            patience=args.patience,\n            workers=args.workers,\n            **best_cfg,\n        )",
+            "kwargs": {
+              "data": "str(yaml_path)",
+              "epochs": "ep",
+              "imgsz": "args.imgsz",
+              "batch": "args.batch",
+              "device": "args.device",
+              "seed": "args.seed",
+              "deterministic": "True",
+              "project": "str(project_path)",
+              "name": "run_name",
+              "exist_ok": "True",
+              "fraction": "1.0",
+              "patience": "args.patience",
+              "workers": "args.workers"
+            }
+          }
+        ],
+        "yolov5_cli_train_commands": [],
+        "best_cfg_blocks": [
+          "best_cfg = {\n        \"lr0\": 0.0130253801814301,\n        \"lrf\": 0.0252394329649337,\n        \"weight_decay\": 0.0007221009559127,\n        \"warmup_epochs\": 3.789472116237456,\n        \"mosaic\": 0.6123526151018122,\n        \"mixup\": 0.1503584543637231,\n        \"hsv_s\": 0.6527384394956749,\n        \"hsv_v\": 0.3839955819432536,\n        \"close_mosaic\": 11,\n    }"
+        ],
+        "engine_trainer_lines": [
+          "engine/trainer: agnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=11, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/kaggle/working/data_enhanced.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=50, erasing=0.4, exist_ok=True, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, half=False, hsv_h=0.015, hsv_s=0.6527384394956749, hsv_v=0.3839955819432536, imgsz=640, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0130253801814301, lrf=0.0252394329649337, mask_ratio=4, max_det=300, mixup=0.1503584543637231, mode=train, model=yolov8n.pt, momentum=0.937, mosaic=0.6123526151018122, multi_scale=0.0, name=yolo_v8_clahe_final_50ep, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=12, perspective=0.0, plots=True, pose=12.0, pretrained=True, profile=False, project=/kaggle/working/results, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/kaggle/working/results/yolo_v8_clahe_final_50ep, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.789472116237456, warmup_momentum=0.8, weight_decay=0.0007221009559127, workers=2, workspace=None"
+        ]
+      }
+    },
+    {
+      "exp_id": "EXP_04_yolov5_raw",
+      "result_folder": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v5_raw",
+      "model": "yolov5",
+      "preprocessing": "None",
+      "csv_training_settings": "data={YAML_RAW}; weights=yolov5s.pt; epochs=50; imgsz=640; batch=16; project=/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v5_raw; name=yolov5_raw; device={DEVICE}; patience=15",
+      "notebook_path": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v5_raw/2,9,10-yolov5and-8.ipynb",
+      "notebook_extracted": {
+        "parser_default_arguments": [],
+        "train_calls": [
+          {
+            "caller": "model_v8_clahe",
+            "raw": "model_v8_clahe.train(\n    data     = YAML_ENHANCED,\n    epochs   = 50,\n    imgsz    = 640,\n    batch    = 16,\n    name     = 'yolov8_clahe',\n    project  = f'{WORK_DIR}/results',\n    device   = DEVICE,\n    patience = 15,\n    save     = True,\n    plots    = True,\n)",
+            "kwargs": {
+              "data": "YAML_ENHANCED",
+              "epochs": "50",
+              "imgsz": "640",
+              "batch": "16",
+              "name": "'yolov8_clahe'",
+              "project": "f'{WORK_DIR}/results'",
+              "device": "DEVICE",
+              "patience": "15",
+              "save": "True",
+              "plots": "True"
+            }
+          }
+        ],
+        "yolov5_cli_train_commands": [
+          "!python yolov5/train.py \\\n    --data {YAML_RAW} \\\n    --weights yolov5s.pt \\\n    --epochs 50 \\\n    --batch-size 16 \\\n    --imgsz 640 \\\n    --project {WORK_DIR}/results \\\n    --name yolov5_raw \\\n    --device {DEVICE} \\\n    --patience 15",
+          "!python yolov5/train.py \\\n    --data {YAML_ENHANCED} \\\n    --weights yolov5s.pt \\\n    --epochs 50 \\\n    --batch-size 16 \\\n    --imgsz 640 \\\n    --project {WORK_DIR}/results \\\n    --name yolov5_clahe \\\n    --device {DEVICE} \\\n    --patience 15"
+        ],
+        "best_cfg_blocks": [],
+        "engine_trainer_lines": []
+      }
+    },
+    {
+      "exp_id": "EXP_05_yolov5_clahe",
+      "result_folder": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v5_clahe",
+      "model": "yolov5",
+      "preprocessing": "CLAHE",
+      "csv_training_settings": "data={YAML_ENHANCED}; weights=yolov5s.pt; epochs=50; imgsz=640; batch=16; project=/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v5_clahe; name=yolov5_clahe; device={DEVICE}; patience=15",
+      "notebook_path": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v5_raw/2,9,10-yolov5and-8.ipynb",
+      "notebook_extracted": {
+        "parser_default_arguments": [],
+        "train_calls": [
+          {
+            "caller": "model_v8_clahe",
+            "raw": "model_v8_clahe.train(\n    data     = YAML_ENHANCED,\n    epochs   = 50,\n    imgsz    = 640,\n    batch    = 16,\n    name     = 'yolov8_clahe',\n    project  = f'{WORK_DIR}/results',\n    device   = DEVICE,\n    patience = 15,\n    save     = True,\n    plots    = True,\n)",
+            "kwargs": {
+              "data": "YAML_ENHANCED",
+              "epochs": "50",
+              "imgsz": "640",
+              "batch": "16",
+              "name": "'yolov8_clahe'",
+              "project": "f'{WORK_DIR}/results'",
+              "device": "DEVICE",
+              "patience": "15",
+              "save": "True",
+              "plots": "True"
+            }
+          }
+        ],
+        "yolov5_cli_train_commands": [
+          "!python yolov5/train.py \\\n    --data {YAML_RAW} \\\n    --weights yolov5s.pt \\\n    --epochs 50 \\\n    --batch-size 16 \\\n    --imgsz 640 \\\n    --project {WORK_DIR}/results \\\n    --name yolov5_raw \\\n    --device {DEVICE} \\\n    --patience 15",
+          "!python yolov5/train.py \\\n    --data {YAML_ENHANCED} \\\n    --weights yolov5s.pt \\\n    --epochs 50 \\\n    --batch-size 16 \\\n    --imgsz 640 \\\n    --project {WORK_DIR}/results \\\n    --name yolov5_clahe \\\n    --device {DEVICE} \\\n    --patience 15"
+        ],
+        "best_cfg_blocks": [],
+        "engine_trainer_lines": []
+      }
+    },
+    {
+      "exp_id": "EXP_03_yolov8_fixed_run",
+      "result_folder": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_fixed",
+      "model": "yolov8s",
+      "preprocessing": "None",
+      "csv_training_settings": "dataset_root=/kaggle/input/datasets/creatorvr/enchanced-underwater/enhanced_dataset; yaml_path=/kaggle/working/data_enhanced.yaml; model=yolov8s.pt; epochs=150; imgsz=800; batch=16; device=0; seed=42; patience=20; workers=4; deterministic=True; lr0=0.0035; lrf=0.12; weight_decay=0.0005; warmup_epochs=3.0; mosaic=0.35; mixup=0.0; close_mosaic=15; hsv_s=0.6; hsv_v=0.3; cos_lr=True",
+      "notebook_path": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v8_fixed/11-yolov8-fixedrun-bigger-size.ipynb",
+      "notebook_extracted": {
+        "parser_default_arguments": [
+          "\"--dataset-root\", type=str,                         default=\"/kaggle/input/datasets/creatorvr/enchanced-underwater/enhanced_dataset\"",
+          "\"--yaml-path\", type=str, default=\"/kaggle/working/data_enhanced.yaml\"",
+          "\"--project\", type=str, default=\"/kaggle/working/results\"",
+          "\"--model\", type=str, default=\"yolov8s.pt\"",
+          "\"--imgsz\", type=int, default=800",
+          "\"--batch\", type=int, default=16",
+          "\"--device\", type=str, default=\"0\"",
+          "\"--seed\", type=int, default=42",
+          "\"--patience\", type=int, default=20",
+          "\"--workers\", type=int, default=4",
+          "\"--epochs\", type=int, default=150",
+          "\"--split\", type=str, default=\"test\", choices=[\"train\", \"val\", \"test\"]"
+        ],
+        "train_calls": [
+          {
+            "caller": "model",
+            "raw": "model.train(\n        data=str(yaml_path),\n        epochs=args.epochs,\n        imgsz=args.imgsz,\n        batch=args.batch,\n        device=args.device,\n        seed=args.seed,\n        deterministic=True,\n        project=str(project_path),\n        name=\"yolo_v8_fixed_run\",\n        exist_ok=True,\n        patience=args.patience,\n        workers=args.workers,\n\n        lr0=0.0035,\n        lrf=0.12,\n        weight_decay=0.0005,\n        warmup_epochs=3.0,\n\n        mosaic=0.35,\n        mixup=0.0,\n        close_mosaic=15,\n\n        hsv_s=0.6,\n        hsv_v=0.3,\n\n        cos_lr=True\n    )",
+            "kwargs": {
+              "data": "str(yaml_path)",
+              "epochs": "args.epochs",
+              "imgsz": "args.imgsz",
+              "batch": "args.batch",
+              "device": "args.device",
+              "seed": "args.seed",
+              "deterministic": "True",
+              "project": "str(project_path)",
+              "name": "\"yolo_v8_fixed_run\"",
+              "exist_ok": "True",
+              "patience": "args.patience",
+              "workers": "args.workers",
+              "lr0": "0.0035",
+              "lrf": "0.12",
+              "weight_decay": "0.0005",
+              "warmup_epochs": "3.0",
+              "mosaic": "0.35",
+              "mixup": "0.0",
+              "close_mosaic": "15",
+              "hsv_s": "0.6",
+              "hsv_v": "0.3",
+              "cos_lr": "True"
+            }
+          }
+        ],
+        "yolov5_cli_train_commands": [],
+        "best_cfg_blocks": [],
+        "engine_trainer_lines": []
+      }
+    },
+    {
+      "exp_id": "EXP_07_yolo11s_run",
+      "result_folder": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo11s_run_20260408_070535",
+      "model": "yolo11s",
+      "preprocessing": "None",
+      "csv_training_settings": "dataset_root=/kaggle/input/datasets/creatorvr/enchanced-underwater/enhanced_dataset; yaml_path=/kaggle/working/data_enhanced.yaml; model=yolo11s.pt; epochs=150; imgsz=800; batch=16; device=0; seed=42; patience=20; workers=2; amp=False; deterministic=True; lr0=0.0035; lrf=0.12; weight_decay=0.0005; warmup_epochs=3.0; mosaic=0.35; mixup=0.0; close_mosaic=15; hsv_s=0.6; hsv_v=0.3; cos_lr=True",
+      "notebook_path": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo11s_run_20260408_070535/12,13,14-yolov11s-and-m.ipynb",
+      "notebook_extracted": {
+        "parser_default_arguments": [
+          "\"--dataset-root\", type=str,                         default=\"enhanced_dataset\"",
+          "\"--yaml-path\", type=str, default=\"data_enhanced.yaml\"",
+          "\"--project\", type=str, default=\"results\"",
+          "\"--model\", type=str, default=\"/workspace/yolov8s.pt\"",
+          "\"--imgsz\", type=int, default=800",
+          "\"--batch\", type=int, default=16",
+          "\"--device\", type=str, default=\"0\"",
+          "\"--seed\", type=int, default=42",
+          "\"--patience\", type=int, default=20",
+          "\"--workers\", type=int, default=2",
+          "\"--epochs\", type=int, default=150",
+          "\"--split\", type=str, default=\"test\", choices=[\"train\", \"val\", \"test\"]",
+          "\"--dataset-root\", type=str,                         default=\"enhanced_dataset\"",
+          "\"--yaml-path\", type=str, default=\"data_enhanced.yaml\"",
+          "\"--project\", type=str, default=\"results\"",
+          "\"--model\", type=str, default=\"/workspace/yolo11s.pt\"",
+          "\"--imgsz\", type=int, default=800",
+          "\"--batch\", type=int, default=-1, help=\"Auto-batch to maximize GPU memory usage\"",
+          "\"--device\", type=str, default=\"0\"",
+          "\"--seed\", type=int, default=42",
+          "\"--patience\", type=int, default=20",
+          "\"--workers\", type=int, default=6",
+          "\"--epochs\", type=int, default=150",
+          "\"--split\", type=str, default=\"test\", choices=[\"train\", \"val\", \"test\"]",
+          "\"--save-period\", type=int, default=5, help=\"Save checkpoint every N epochs (1 = every epoch",
+          "\"--run-name\", type=str, default=\"\", help=\"Optional run folder name under --project\"",
+          "\"--cache\", type=str, default=\"ram\", choices=[\"ram\", \"disk\", \"false\"], help=\"Dataset caching mode for faster training\""
+        ],
+        "train_calls": [
+          {
+            "caller": "model",
+            "raw": "model.train(\n        data=str(yaml_path),\n        epochs=args.epochs,\n        imgsz=args.imgsz,\n        batch=args.batch,\n        device=args.device,\n        amp=False,\n        seed=args.seed,\n        deterministic=True,\n        project=str(project_path),\n        name=run_name,\n        exist_ok=True,\n        patience=args.patience,\n        workers=args.workers,\n\n\n        # FIXED HYPERPARAMETERS (stable setup)\n        lr0=0.0035,\n        lrf=0.12,\n        weight_decay=0.0005,\n        warmup_epochs=3.0,\n\n\n        mosaic=0.35,\n        mixup=0.0,\n        close_mosaic=15,\n\n\n        hsv_s=0.6,\n        hsv_v=0.3,\n\n\n        cos_lr=True\n    )",
+            "kwargs": {
+              "data": "str(yaml_path)",
+              "epochs": "args.epochs",
+              "imgsz": "args.imgsz",
+              "batch": "args.batch",
+              "device": "args.device",
+              "amp": "False",
+              "seed": "args.seed",
+              "deterministic": "True",
+              "project": "str(project_path)",
+              "name": "run_name",
+              "exist_ok": "True",
+              "patience": "args.patience",
+              "workers": "args.workers",
+              "lr0": "0.0035",
+              "lrf": "0.12",
+              "weight_decay": "0.0005",
+              "warmup_epochs": "3.0",
+              "mosaic": "0.35",
+              "mixup": "0.0",
+              "close_mosaic": "15",
+              "hsv_s": "0.6",
+              "hsv_v": "0.3",
+              "cos_lr": "True"
+            }
+          },
+          {
+            "caller": "model",
+            "raw": "model.train(\n        data=str(yaml_path),\n        epochs=args.epochs,\n        imgsz=args.imgsz,\n        batch=args.batch,\n        device=args.device,\n        amp=False,\n        seed=args.seed,\n        deterministic=False,\n        cache=(False if args.cache == \"false\" else args.cache),\n        project=str(project_path),\n        name=run_name,\n        exist_ok=args.exist_ok,\n        save_period=args.save_period,\n        patience=args.patience,\n        workers=args.workers,\n\n        lr0=0.0035,\n        lrf=0.12,\n        weight_decay=0.0005,\n        warmup_epochs=3.0,\n\n        mosaic=0.35,\n        mixup=0.0,\n        close_mosaic=15,\n\n        hsv_s=0.6,\n        hsv_v=0.3,\n\n        cos_lr=True\n    )",
+            "kwargs": {
+              "data": "str(yaml_path)",
+              "epochs": "args.epochs",
+              "imgsz": "args.imgsz",
+              "batch": "args.batch",
+              "device": "args.device",
+              "amp": "False",
+              "seed": "args.seed",
+              "deterministic": "False",
+              "cache": "(False if args.cache == \"false\" else args.cache)",
+              "project": "str(project_path)",
+              "name": "run_name",
+              "exist_ok": "args.exist_ok",
+              "save_period": "args.save_period",
+              "patience": "args.patience",
+              "workers": "args.workers",
+              "lr0": "0.0035",
+              "lrf": "0.12",
+              "weight_decay": "0.0005",
+              "warmup_epochs": "3.0",
+              "mosaic": "0.35",
+              "mixup": "0.0",
+              "close_mosaic": "15",
+              "hsv_s": "0.6",
+              "hsv_v": "0.3",
+              "cos_lr": "True"
+            }
+          }
+        ],
+        "yolov5_cli_train_commands": [],
+        "best_cfg_blocks": [],
+        "engine_trainer_lines": []
+      }
+    },
+    {
+      "exp_id": "EXP_08_yolo_v11_small",
+      "result_folder": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v11_small",
+      "model": "yolo11_small",
+      "preprocessing": "None",
+      "csv_training_settings": "dataset_root=/kaggle/input/datasets/creatorvr/enchanced-underwater/enhanced_dataset; yaml_path=/kaggle/working/data_enhanced.yaml; model=yolo11_small; epochs=150; imgsz=800; batch=16; device=0; seed=42; patience=20; workers=2; amp=False; deterministic=True; lr0=0.0035; lrf=0.12; weight_decay=0.0005; warmup_epochs=3.0; mosaic=0.35; mixup=0.0; close_mosaic=15; hsv_s=0.6; hsv_v=0.3; cos_lr=True",
+      "notebook_path": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo_v11_small/12,13,14-yolov11s-and-m.ipynb",
+      "notebook_extracted": {
+        "parser_default_arguments": [
+          "\"--dataset-root\", type=str,                         default=\"enhanced_dataset\"",
+          "\"--yaml-path\", type=str, default=\"data_enhanced.yaml\"",
+          "\"--project\", type=str, default=\"results\"",
+          "\"--model\", type=str, default=\"/workspace/yolov8s.pt\"",
+          "\"--imgsz\", type=int, default=800",
+          "\"--batch\", type=int, default=16",
+          "\"--device\", type=str, default=\"0\"",
+          "\"--seed\", type=int, default=42",
+          "\"--patience\", type=int, default=20",
+          "\"--workers\", type=int, default=2",
+          "\"--epochs\", type=int, default=150",
+          "\"--split\", type=str, default=\"test\", choices=[\"train\", \"val\", \"test\"]",
+          "\"--dataset-root\", type=str,                         default=\"enhanced_dataset\"",
+          "\"--yaml-path\", type=str, default=\"data_enhanced.yaml\"",
+          "\"--project\", type=str, default=\"results\"",
+          "\"--model\", type=str, default=\"/workspace/yolo11s.pt\"",
+          "\"--imgsz\", type=int, default=800",
+          "\"--batch\", type=int, default=-1, help=\"Auto-batch to maximize GPU memory usage\"",
+          "\"--device\", type=str, default=\"0\"",
+          "\"--seed\", type=int, default=42",
+          "\"--patience\", type=int, default=20",
+          "\"--workers\", type=int, default=6",
+          "\"--epochs\", type=int, default=150",
+          "\"--split\", type=str, default=\"test\", choices=[\"train\", \"val\", \"test\"]",
+          "\"--save-period\", type=int, default=5, help=\"Save checkpoint every N epochs (1 = every epoch",
+          "\"--run-name\", type=str, default=\"\", help=\"Optional run folder name under --project\"",
+          "\"--cache\", type=str, default=\"ram\", choices=[\"ram\", \"disk\", \"false\"], help=\"Dataset caching mode for faster training\""
+        ],
+        "train_calls": [
+          {
+            "caller": "model",
+            "raw": "model.train(\n        data=str(yaml_path),\n        epochs=args.epochs,\n        imgsz=args.imgsz,\n        batch=args.batch,\n        device=args.device,\n        amp=False,\n        seed=args.seed,\n        deterministic=True,\n        project=str(project_path),\n        name=run_name,\n        exist_ok=True,\n        patience=args.patience,\n        workers=args.workers,\n\n\n        # FIXED HYPERPARAMETERS (stable setup)\n        lr0=0.0035,\n        lrf=0.12,\n        weight_decay=0.0005,\n        warmup_epochs=3.0,\n\n\n        mosaic=0.35,\n        mixup=0.0,\n        close_mosaic=15,\n\n\n        hsv_s=0.6,\n        hsv_v=0.3,\n\n\n        cos_lr=True\n    )",
+            "kwargs": {
+              "data": "str(yaml_path)",
+              "epochs": "args.epochs",
+              "imgsz": "args.imgsz",
+              "batch": "args.batch",
+              "device": "args.device",
+              "amp": "False",
+              "seed": "args.seed",
+              "deterministic": "True",
+              "project": "str(project_path)",
+              "name": "run_name",
+              "exist_ok": "True",
+              "patience": "args.patience",
+              "workers": "args.workers",
+              "lr0": "0.0035",
+              "lrf": "0.12",
+              "weight_decay": "0.0005",
+              "warmup_epochs": "3.0",
+              "mosaic": "0.35",
+              "mixup": "0.0",
+              "close_mosaic": "15",
+              "hsv_s": "0.6",
+              "hsv_v": "0.3",
+              "cos_lr": "True"
+            }
+          },
+          {
+            "caller": "model",
+            "raw": "model.train(\n        data=str(yaml_path),\n        epochs=args.epochs,\n        imgsz=args.imgsz,\n        batch=args.batch,\n        device=args.device,\n        amp=False,\n        seed=args.seed,\n        deterministic=False,\n        cache=(False if args.cache == \"false\" else args.cache),\n        project=str(project_path),\n        name=run_name,\n        exist_ok=args.exist_ok,\n        save_period=args.save_period,\n        patience=args.patience,\n        workers=args.workers,\n\n        lr0=0.0035,\n        lrf=0.12,\n        weight_decay=0.0005,\n        warmup_epochs=3.0,\n\n        mosaic=0.35,\n        mixup=0.0,\n        close_mosaic=15,\n\n        hsv_s=0.6,\n        hsv_v=0.3,\n\n        cos_lr=True\n    )",
+            "kwargs": {
+              "data": "str(yaml_path)",
+              "epochs": "args.epochs",
+              "imgsz": "args.imgsz",
+              "batch": "args.batch",
+              "device": "args.device",
+              "amp": "False",
+              "seed": "args.seed",
+              "deterministic": "False",
+              "cache": "(False if args.cache == \"false\" else args.cache)",
+              "project": "str(project_path)",
+              "name": "run_name",
+              "exist_ok": "args.exist_ok",
+              "save_period": "args.save_period",
+              "patience": "args.patience",
+              "workers": "args.workers",
+              "lr0": "0.0035",
+              "lrf": "0.12",
+              "weight_decay": "0.0005",
+              "warmup_epochs": "3.0",
+              "mosaic": "0.35",
+              "mixup": "0.0",
+              "close_mosaic": "15",
+              "hsv_s": "0.6",
+              "hsv_v": "0.3",
+              "cos_lr": "True"
+            }
+          }
+        ],
+        "yolov5_cli_train_commands": [],
+        "best_cfg_blocks": [],
+        "engine_trainer_lines": []
+      }
+    },
+    {
+      "exp_id": "EXP_09_yolo11m_parallel",
+      "result_folder": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo11m_e20_parallel2",
+      "model": "yolo11m",
+      "preprocessing": "None",
+      "csv_training_settings": "dataset_root=/kaggle/input/datasets/creatorvr/enchanced-underwater/enhanced_dataset; yaml_path=/kaggle/working/data_enhanced.yaml; model=yolo11m; epochs=150; imgsz=800; batch=16; device=0; seed=42; patience=20; workers=2; amp=False; deterministic=True; lr0=0.0035; lrf=0.12; weight_decay=0.0005; warmup_epochs=3.0; mosaic=0.35; mixup=0.0; close_mosaic=15; hsv_s=0.6; hsv_v=0.3; cos_lr=True",
+      "notebook_path": "/Users/varad/Documents/Programming /DEEP_FINAL/DEEP_LEARNING/yolo11m_e20_parallel2/12,13,14-yolov11s-and-m.ipynb",
+      "notebook_extracted": {
+        "parser_default_arguments": [
+          "\"--dataset-root\", type=str,                         default=\"enhanced_dataset\"",
+          "\"--yaml-path\", type=str, default=\"data_enhanced.yaml\"",
+          "\"--project\", type=str, default=\"results\"",
+          "\"--model\", type=str, default=\"/workspace/yolov8s.pt\"",
+          "\"--imgsz\", type=int, default=800",
+          "\"--batch\", type=int, default=16",
+          "\"--device\", type=str, default=\"0\"",
+          "\"--seed\", type=int, default=42",
+          "\"--patience\", type=int, default=20",
+          "\"--workers\", type=int, default=2",
+          "\"--epochs\", type=int, default=150",
+          "\"--split\", type=str, default=\"test\", choices=[\"train\", \"val\", \"test\"]",
+          "\"--dataset-root\", type=str,                         default=\"enhanced_dataset\"",
+          "\"--yaml-path\", type=str, default=\"data_enhanced.yaml\"",
+          "\"--project\", type=str, default=\"results\"",
+          "\"--model\", type=str, default=\"/workspace/yolo11s.pt\"",
+          "\"--imgsz\", type=int, default=800",
+          "\"--batch\", type=int, default=-1, help=\"Auto-batch to maximize GPU memory usage\"",
+          "\"--device\", type=str, default=\"0\"",
+          "\"--seed\", type=int, default=42",
+          "\"--patience\", type=int, default=20",
+          "\"--workers\", type=int, default=6",
+          "\"--epochs\", type=int, default=150",
+          "\"--split\", type=str, default=\"test\", choices=[\"train\", \"val\", \"test\"]",
+          "\"--save-period\", type=int, default=5, help=\"Save checkpoint every N epochs (1 = every epoch",
+          "\"--run-name\", type=str, default=\"\", help=\"Optional run folder name under --project\"",
+          "\"--cache\", type=str, default=\"ram\", choices=[\"ram\", \"disk\", \"false\"], help=\"Dataset caching mode for faster training\""
+        ],
+        "train_calls": [
+          {
+            "caller": "model",
+            "raw": "model.train(\n        data=str(yaml_path),\n        epochs=args.epochs,\n        imgsz=args.imgsz,\n        batch=args.batch,\n        device=args.device,\n        amp=False,\n        seed=args.seed,\n        deterministic=True,\n        project=str(project_path),\n        name=run_name,\n        exist_ok=True,\n        patience=args.patience,\n        workers=args.workers,\n\n\n        # FIXED HYPERPARAMETERS (stable setup)\n        lr0=0.0035,\n        lrf=0.12,\n        weight_decay=0.0005,\n        warmup_epochs=3.0,\n\n\n        mosaic=0.35,\n        mixup=0.0,\n        close_mosaic=15,\n\n\n        hsv_s=0.6,\n        hsv_v=0.3,\n\n\n        cos_lr=True\n    )",
+            "kwargs": {
+              "data": "str(yaml_path)",
+              "epochs": "args.epochs",
+              "imgsz": "args.imgsz",
+              "batch": "args.batch",
+              "device": "args.device",
+              "amp": "False",
+              "seed": "args.seed",
+              "deterministic": "True",
+              "project": "str(project_path)",
+              "name": "run_name",
+              "exist_ok": "True",
+              "patience": "args.patience",
+              "workers": "args.workers",
+              "lr0": "0.0035",
+              "lrf": "0.12",
+              "weight_decay": "0.0005",
+              "warmup_epochs": "3.0",
+              "mosaic": "0.35",
+              "mixup": "0.0",
+              "close_mosaic": "15",
+              "hsv_s": "0.6",
+              "hsv_v": "0.3",
+              "cos_lr": "True"
+            }
+          },
+          {
+            "caller": "model",
+            "raw": "model.train(\n        data=str(yaml_path),\n        epochs=args.epochs,\n        imgsz=args.imgsz,\n        batch=args.batch,\n        device=args.device,\n        amp=False,\n        seed=args.seed,\n        deterministic=False,\n        cache=(False if args.cache == \"false\" else args.cache),\n        project=str(project_path),\n        name=run_name,\n        exist_ok=args.exist_ok,\n        save_period=args.save_period,\n        patience=args.patience,\n        workers=args.workers,\n\n        lr0=0.0035,\n        lrf=0.12,\n        weight_decay=0.0005,\n        warmup_epochs=3.0,\n\n        mosaic=0.35,\n        mixup=0.0,\n        close_mosaic=15,\n\n        hsv_s=0.6,\n        hsv_v=0.3,\n\n        cos_lr=True\n    )",
+            "kwargs": {
+              "data": "str(yaml_path)",
+              "epochs": "args.epochs",
+              "imgsz": "args.imgsz",
+              "batch": "args.batch",
+              "device": "args.device",
+              "amp": "False",
+              "seed": "args.seed",
+              "deterministic": "False",
+              "cache": "(False if args.cache == \"false\" else args.cache)",
+              "project": "str(project_path)",
+              "name": "run_name",
+              "exist_ok": "args.exist_ok",
+              "save_period": "args.save_period",
+              "patience": "args.patience",
+              "workers": "args.workers",
+              "lr0": "0.0035",
+              "lrf": "0.12",
+              "weight_decay": "0.0005",
+              "warmup_epochs": "3.0",
+              "mosaic": "0.35",
+              "mixup": "0.0",
+              "close_mosaic": "15",
+              "hsv_s": "0.6",
+              "hsv_v": "0.3",
+              "cos_lr": "True"
+            }
+          }
+        ],
+        "yolov5_cli_train_commands": [],
+        "best_cfg_blocks": [],
+        "engine_trainer_lines": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+YOLOv8 RAW RESULTS
+
+mAP50: 0.7293
+mAP50-95: 0.4137
+Precision: 0.8070
+Recall: 0.6401

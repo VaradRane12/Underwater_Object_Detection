@@ -1,0 +1,17 @@
+EXP_ID,MODEL,PREPROCESSING,Epoch,mAP50,PRECISION,mAP50_95,RECALL,RUN_GROUP
+EXP_10_yolo11m_parallel4,/workspace/yolo11m.pt,None,51.0,0.7816,0.79628,0.45901,0.70353,YOLO11 family
+EXP_11_yolo11m_parallel7,/workspace/yolo11m.pt,None,41.0,0.78053,0.77013,0.45785,0.71469,YOLO11 family
+EXP_09_yolo11m_parallel,yolo11m,,20.0,0.74691,0.76964,0.42557,0.76964,YOLO11 family
+EXP_07_yolo11s_run,yolo11s,,60.0,0.74441,0.80413,0.43249,0.66253,YOLO11 family
+EXP_01_yolov8,yolov8n,,100.0,0.7293,0.807,0.4137,0.6401,Raw baselines
+EXP_08_yolo_v11_small,yolo11_small,,20.0,0.72,0.76,0.4,0.65,YOLO11 family
+EXP_04_yolov5_raw,yolov5,,50.0,0.71381,0.78996,0.38449,0.64379,Raw baselines
+EXP_02_yolov8_clahe_base,yolov8s,CLAHE,50.0,0.70894,0.75122,0.39845,0.64618,CLAHE baseline
+EXP_05_yolov5_clahe,yolov5,CLAHE,50.0,0.7081,0.76203,0.38209,0.64553,YOLO11 family
+EXP_03_yolov8_fixed_run,yolov8s,,100.0,0.39999,0.41832,0.29754,0.41999,Raw baselines
+EXP_02F_yolov8_clahe_100ep,yolov8n,CLAHE,100.0,0.35795,0.36642,0.26149,0.37334,CLAHE tuned
+EXP_02E_yolov8_clahe_s1_017,yolov8n,CLAHE,50.0,0.34453,0.36315,0.24968,0.34453,CLAHE tuned
+EXP_02B_yolov8_clahe_s1_02,yolov8n,CLAHE,20.0,0.32979,0.37976,0.24444,0.34336,CLAHE tuned
+EXP_02A_yolov8_clahe_s1_01,yolov8n,CLAHE,20.0,0.32823,0.37067,0.24348,0.31598,CLAHE tuned
+EXP_02C_yolov8_clahe_s1_03,yolov8n,CLAHE,20.0,0.32318,0.32009,0.24206,0.34596,CLAHE tuned
+EXP_02D_yolov8_clahe_s1_04,yolov8n,CLAHE,20.0,0.3195,0.38002,0.23201,0.29751,CLAHE tuned

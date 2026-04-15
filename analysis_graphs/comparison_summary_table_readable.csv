@@ -1,0 +1,11 @@
+MODEL,PREPROCESSING,HYPER_TUNED_LABEL,mAP50,mAP50_95,PRECISION,RECALL
+yolo11m,,Hyper-tuned,0.7469,0.4256,0.7696,0.7696
+yolo11s,,Hyper-tuned,0.7444,0.4325,0.8041,0.6625
+yolov8n,,Not tuned,0.7293,0.4137,0.807,0.6401
+yolo11_small,,Hyper-tuned,0.72,0.4,0.76,0.65
+yolov5,,Not tuned,0.7138,0.3845,0.79,0.6438
+yolov8s,CLAHE,Not tuned,0.7089,0.3985,0.7512,0.6462
+yolov5,CLAHE,Not tuned,0.7081,0.3821,0.762,0.6455
+yolov8s,,Hyper-tuned,0.4,0.2975,0.4183,0.42
+yolov8n,CLAHE,Hyper-tuned,0.358,0.2615,0.3664,0.3733
+yolov8n,CLAHE,Not tuned,0.329,0.2423,0.3627,0.3295
